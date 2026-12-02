@@ -1,0 +1,63 @@
+# Declarative Data Cleaning & Validation Rules
+pipeline:
+  name: "Enterprise Operations Data Cleaning & Reporting Workflow"
+  null_tokens: ["", "na", "n/a", "null", "none", "nan", "--", "?", "unknown", "missing"]
+  date_formats:
+    - "%Y-%m-%d"
+    - "%d/%m/%Y"
+    - "%m-%d-%Y"
+    - "%b %d, %Y"
+    - "%Y.%m.%d"
+    - "%d-%b-%Y"
+  min_valid_date: "2024-01-01"
+  max_valid_date: "2026-12-31"
+  numeric_imputation: "median"   # options: median, mean, zero
+  outlier_iqr_multiplier: 3.0
+
+canonical_mappings:
+  category:
+    "electornics": "Electronics"
+    "electronic": "Electronics"
+    "elec": "Electronics"
+    "elec.": "Electronics"
+    "electronics": "Electronics"
+    "fashon": "Fashion & Apparel"
+    "fashion": "Fashion & Apparel"
+    "apparel": "Fashion & Apparel"
+    "home & living": "Home & Living"
+    "home and living": "Home & Living"
+    "home&living": "Home & Living"
+    "home": "Home & Living"
+    "office supplies": "Office Supplies"
+    "office": "Office Supplies"
+    "offc supplies": "Office Supplies"
+    "beauty & wellness": "Beauty & Wellness"
+    "beauty": "Beauty & Wellness"
+  region:
+    "n": "North"
+    "north": "North"
+    "north-zone": "North"
+    "north zone": "North"
+    "s": "South"
+    "south": "South"
+    "south-zone": "South"
+    "e": "East"
+    "east": "East"
+    "east-zone": "East"
+    "w": "West"
+    "west": "West"
+    "west-zone": "West"
+    "c": "Central"
+    "central": "Central"
+  payment_method:
+    "cc": "Credit Card"
+    "creditcard": "Credit Card"
+    "credit card": "Credit Card"
+    "upi": "UPI / Instant"
+    "instant": "UPI / Instant"
+    "upi / instant": "UPI / Instant"
+    "wire": "Wire Transfer"
+    "wire transfer": "Wire Transfer"
+    "bank transfer": "Wire Transfer"
+    "debit": "Debit Card"
+    "debit card": "Debit Card"

@@ -1,0 +1,79 @@
+{
+  "scorecard": {
+    "raw_rows": 5703,
+    "clean_rows": 5433,
+    "quarantined_rows": 67,
+    "duplicates_removed": 203,
+    "before": {
+      "completeness": 98.81,
+      "uniqueness": 96.44,
+      "validity": 97.5,
+      "consistency": 82.47,
+      "overall_health": 94.56
+    },
+    "after": {
+      "completeness": 100.0,
+      "uniqueness": 100.0,
+      "validity": 100.0,
+      "consistency": 100.0,
+      "overall_health": 100.0
+    },
+    "health_gain_pts": 5.44
+  },
+  "steps": [
+    {
+      "step_order": 1,
+      "stage": "Null Token Normalization",
+      "records_affected": 815,
+      "rule_applied": "Converted tokens ['', 'na', 'n/a', 'null', 'none']... to standard NaN"
+    },
+    {
+      "step_order": 2,
+      "stage": "Whitespace & Casing Trim",
+      "records_affected": 1169,
+      "rule_applied": "Stripped leading/trailing spaces and collapsed repeated whitespace"
+    },
+    {
+      "step_order": 3,
+      "stage": "Categorical Canonicalization",
+      "records_affected": 2827,
+      "rule_applied": "Mapped typos, abbreviations, and casing variants to canonical labels"
+    },
+    {
+      "step_order": 4,
+      "stage": "Currency & Numeric Parsing",
+      "records_affected": 1547,
+      "rule_applied": "Stripped currency symbols/commas ($, USD) and cast to float64"
+    },
+    {
+      "step_order": 5,
+      "stage": "Multi-Format Date Standardization",
+      "records_affected": 5686,
+      "rule_applied": "Standardized ISO, DD/MM/YYYY, Mon DD YYYY, and YYYY.MM.DD formats"
+    },
+    {
+      "step_order": 6,
+      "stage": "Deduplication",
+      "records_affected": 203,
+      "rule_applied": "Removed exact & normalized-ID duplicate records (keep='first')"
+    },
+    {
+      "step_order": 7,
+      "stage": "Validation Gate & Quarantine",
+      "records_affected": 67,
+      "rule_applied": "Isolated rows with missing Order ID or corrupt/out-of-range dates"
+    },
+    {
+      "step_order": 8,
+      "stage": "Missing & Invalid Value Imputation",
+      "records_affected": 861,
+      "rule_applied": "Applied reference SKU lookup, median numeric imputation & mode fill"
+    },
+    {
+      "step_order": 9,
+      "stage": "Outlier Control & Metric Reconciliation",
+      "records_affected": 0,
+      "rule_applied": "Capped unit_price > Q3 + 3.0*IQR and recomputed clean_net_total"
+    }
+  ]
+}
